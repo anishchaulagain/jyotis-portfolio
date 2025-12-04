@@ -12,10 +12,16 @@ import api from "@/lib/api";
 import { toast } from "sonner";
 
 interface SubService {
-  name: string;
+  title: string;
+  nepaliTitle?: string;
+  category?: string;
   description: string;
   price: number;
   image?: string;
+  duration?: string;
+  location?: string;
+  participants?: string;
+  featured?: boolean;
 }
 
 interface ServiceFormProps {
@@ -38,7 +44,7 @@ export default function ServiceForm({ initialData, isEditing = false }: ServiceF
     children: initialData?.children || [],
   });
 
-  const handleSubServiceChange = (index: number, field: keyof SubService, value: string | number) => {
+  const handleSubServiceChange = (index: number, field: keyof SubService, value: string | number | boolean) => {
     const newChildren = [...formData.children];
     newChildren[index] = { ...newChildren[index], [field]: value };
     setFormData({ ...formData, children: newChildren });
@@ -47,7 +53,18 @@ export default function ServiceForm({ initialData, isEditing = false }: ServiceF
   const addSubService = () => {
     setFormData({
       ...formData,
-      children: [...formData.children, { name: "", description: "", price: 0, image: "" }],
+      children: [...formData.children, { 
+        title: "", 
+        description: "", 
+        price: 0, 
+        image: "",
+        nepaliTitle: "",
+        category: "",
+        duration: "",
+        location: "",
+        participants: "",
+        featured: false
+      }],
     });
   };
 
@@ -129,11 +146,25 @@ export default function ServiceForm({ initialData, isEditing = false }: ServiceF
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label>Name</Label>
+                  <Label>Title</Label>
                   <Input
-                    value={sub.name}
-                    onChange={(e) => handleSubServiceChange(index, "name", e.target.value)}
+                    value={sub.title}
+                    onChange={(e) => handleSubServiceChange(index, "title", e.target.value)}
                     required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Nepali Title</Label>
+                  <Input
+                    value={sub.nepaliTitle || ""}
+                    onChange={(e) => handleSubServiceChange(index, "nepaliTitle", e.target.value)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Category</Label>
+                  <Input
+                    value={sub.category || ""}
+                    onChange={(e) => handleSubServiceChange(index, "category", e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
@@ -158,6 +189,40 @@ export default function ServiceForm({ initialData, isEditing = false }: ServiceF
                     onChange={(e) => handleSubServiceChange(index, "image", e.target.value)}
                     placeholder="https://example.com/image.jpg"
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label>Duration</Label>
+                  <Input
+                    value={sub.duration || ""}
+                    onChange={(e) => handleSubServiceChange(index, "duration", e.target.value)}
+                    placeholder="e.g. 2-3 hours"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Location</Label>
+                  <Input
+                    value={sub.location || ""}
+                    onChange={(e) => handleSubServiceChange(index, "location", e.target.value)}
+                    placeholder="e.g. Home/Temple"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Participants</Label>
+                  <Input
+                    value={sub.participants || ""}
+                    onChange={(e) => handleSubServiceChange(index, "participants", e.target.value)}
+                    placeholder="e.g. Family members"
+                  />
+                </div>
+                <div className="space-y-2 flex items-center gap-2 pt-8">
+                  <input
+                    type="checkbox"
+                    id={`featured-${index}`}
+                    checked={sub.featured || false}
+                    onChange={(e) => handleSubServiceChange(index, "featured", e.target.checked)}
+                    className="h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500"
+                  />
+                  <Label htmlFor={`featured-${index}`} className="pb-0 cursor-pointer">Featured</Label>
                 </div>
               </div>
             </CardContent>

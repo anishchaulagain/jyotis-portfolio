@@ -1,9 +1,15 @@
 export interface SubService {
   _id?: string;
-  name: string;
+  title: string;
+  nepaliTitle?: string;
+  category?: string;
   description?: string;
   price?: number;
   image?: string;
+  duration?: string;
+  location?: string;
+  participants?: string;
+  featured?: boolean;
 }
 
 export interface Service {

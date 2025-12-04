@@ -1,10 +1,16 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
 export interface ISubService {
-  name: string;
+  title: string;
+  nepaliTitle?: string;
+  category?: string;
   description?: string;
   price?: number;
   image?: string;
+  duration?: string;
+  location?: string;
+  participants?: string;
+  featured?: boolean;
 }
 
 export interface IService extends Document {
@@ -15,10 +21,16 @@ export interface IService extends Document {
 }
 
 const SubServiceSchema: Schema = new Schema({
-  name: { type: String, required: true },
+  title: { type: String, required: true },
+  nepaliTitle: { type: String },
+  category: { type: String },
   description: { type: String },
   price: { type: Number },
   image: { type: String },
+  duration: { type: String },
+  location: { type: String },
+  participants: { type: String },
+  featured: { type: Boolean, default: false },
 });
 
 const ServiceSchema: Schema = new Schema({
